@@ -29,11 +29,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies (pnpm, with lifecycle scripts)
+      - name: Install dependencies (pnpm via npm, with lifecycle scripts)
         shell: pwsh
         run: |
-          iwr https://get.pnpm.io/install.ps1 -useb | iex
-          pnpm install --frozen-lockfile=false --prefer-offline
+          npm install -g pnpm@9
+          pnpm install --no-frozen-lockfile --prefer-offline
 
       - name: Syntax gate
         shell: pwsh
