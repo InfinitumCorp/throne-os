@@ -15,10 +15,14 @@ name: ios-build
       - "ios/**"
       - ".github/workflows/ios-build.yml"
 
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   fleet-companion-tests:
-    name: FleetCompanion · build & test (iPhone 15 sim)
-    runs-on: macos-14
+    name: FleetCompanion · build & test (iPhone sim)
+    runs-on: macos-latest
     timeout-minutes: 45
 
     steps:
