@@ -1,0 +1,57 @@
+# THRONE][OS™ — Fleet Health Console™ iOS CI.
+# Manual dispatch only per Infinitum ship-sprint policy.
+# Builds the XcodeGen-generated project and runs the XCTest suite
+# against an iPhone 15 simulator; uploads DerivedData logs as artifact.
+
+name: ios-build
+
+"on":
+  workflow_dispatch: {}
+
+jobs:
+  fleet-companion-tests:
+    name: FleetCompanion · build & test (iPhone 15 sim)
+    runs-on: macos-14
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout THRONE][OS
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcodegen --version || echo "xcodegen not yet installed"
+          xcrun simctl list devices available | grep -c "iPhone 15" || true
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: |
+          xcodegen generate
+          test -d FleetCompanion.xcodeproj
+
+      - name: Run unit tests (FleetDeviceTests et al.)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project FleetCompanion.xcodeproj \
+            -scheme FleetCompanion \
+            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -derivedDataPath DerivedData \
+            2>&1 | tee "$GITHUB_WORKSPACE/ios/xcodebuild-test.log"
+
+      - name: Upload DerivedData logs (artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fleetcompanion-deriveddata-logs
+          path: |
+            ios/DerivedData/Logs/
+            ios/xcodebuild-test.log
+          if-no-files-found: warn
+          retention-days: 14
