@@ -5,6 +5,9 @@
 `FleetCompanion/Resources/FleetSeed.json` (`fleet-health.v1`, integer
 milli-units — storage MB, uptime minutes), acknowledgements persist locally.
 
+Wire contract: see [docs/FLEET-CONSOLE.md](../docs/FLEET-CONSOLE.md); the seed is
+byte-identical across Android, Windows and iOS.
+
 ## Layout
 
 ```
