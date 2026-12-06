@@ -7,6 +7,13 @@ name: ios-build
 
 "on":
   workflow_dispatch: {}
+  push:
+    branches:
+      - feat/inf512-v1
+      - main
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
 
 jobs:
   fleet-companion-tests:
