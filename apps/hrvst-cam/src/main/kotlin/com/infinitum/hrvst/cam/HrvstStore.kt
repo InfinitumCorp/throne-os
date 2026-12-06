@@ -1,6 +1,8 @@
 package com.infinitum.hrvst.cam
 
 import android.content.Context
+import com.infinitum.throne.core.crypto.Inf512RecordStore
+import com.infinitum.throne.core.crypto.SecretKeyWrap
 import com.infinitum.throne.core.hrvst.HarvestPacket
 import com.infinitum.throne.core.hrvst.Hrvst
 import com.infinitum.throne.core.hrvst.SiloCodec
@@ -11,6 +13,13 @@ import java.util.UUID
 internal class HrvstStore(context: Context) {
     private val root = File(context.noBackupFilesDir, "hrvst")
     private val alias = "hrvst_cam_aes"
+    private val inf512 = Inf512RecordStore(
+        SecretKeyWrap(KeystoreAes.key(alias), MASTER_WRAP_AAD),
+        File(root, "inf512"),
+        productName = "throne-os",
+        purpose = "hrvst",
+        recordId = "store",
+    )
 
     init {
         KeystoreAes.key(alias)
@@ -39,18 +48,18 @@ internal class HrvstStore(context: Context) {
     fun saveMeta(meta: SiloMeta) = synchronized(this) {
         val plain = SiloCodec.encodeMeta(meta).encodeToByteArray()
         try {
-            writeAtomic(File(root, "meta.bin"), KeystoreAes.seal(alias, plain, META_AAD))
+            writeAtomic(File(root, "meta.bin"), inf512.forRecord("meta").seal(plain))
         } finally {
             plain.fill(0)
         }
     }
 
     fun saveNew(packet: HarvestPacket, jpeg: ByteArray) = synchronized(this) {
-        val blob = KeystoreAes.seal(alias, jpeg, blobAad(packet.id))
+        val blob = inf512.forRecord("blob:" + packet.id).seal(jpeg)
         val plain = SiloCodec.encodePacket(packet).encodeToByteArray()
         try {
             writeAtomic(File(root, "blobs/${packet.id}.bin"), blob)
-            writeAtomic(File(root, "packets/${packet.id}.bin"), KeystoreAes.seal(alias, plain, packetAad(packet.id)))
+            writeAtomic(File(root, "packets/${packet.id}.bin"), inf512.forRecord(packet.id).seal(plain))
         } finally {
             plain.fill(0)
         }
@@ -59,7 +68,7 @@ internal class HrvstStore(context: Context) {
     fun savePacket(packet: HarvestPacket) = synchronized(this) {
         val plain = SiloCodec.encodePacket(packet).encodeToByteArray()
         try {
-            writeAtomic(File(root, "packets/${packet.id}.bin"), KeystoreAes.seal(alias, plain, packetAad(packet.id)))
+            writeAtomic(File(root, "packets/${packet.id}.bin"), inf512.forRecord(packet.id).seal(plain))
         } finally {
             plain.fill(0)
         }
@@ -70,7 +79,9 @@ internal class HrvstStore(context: Context) {
         val file = File(root, "blobs/$id.bin")
         if (!file.isFile) return null
         return try {
-            KeystoreAes.open(alias, file.readBytes(), blobAad(id))
+            val bytes = file.readBytes()
+            if (inf512.isMigrated(bytes)) inf512.forRecord("blob:" + id).open(bytes)
+            else KeystoreAes.open(alias, bytes, blobAad(id))
         } catch (_: Exception) {
             null
         }
@@ -100,7 +111,9 @@ internal class HrvstStore(context: Context) {
         val file = File(root, "meta.bin")
         if (!file.isFile) return null
         return try {
-            val plain = KeystoreAes.open(alias, file.readBytes(), META_AAD)
+            val bytes = file.readBytes()
+            val plain = if (inf512.isMigrated(bytes)) inf512.forRecord("meta").open(bytes)
+            else KeystoreAes.open(alias, bytes, META_AAD)
             try {
                 SiloCodec.decodeMeta(plain.toString(Charsets.UTF_8))
             } finally {
@@ -114,7 +127,9 @@ internal class HrvstStore(context: Context) {
     private fun readPacket(file: File, id: String): HarvestPacket? {
         if (!id.matches(Hrvst.ID)) return null
         return try {
-            val plain = KeystoreAes.open(alias, file.readBytes(), packetAad(id))
+            val bytes = file.readBytes()
+            val plain = if (inf512.isMigrated(bytes)) inf512.forRecord(id).open(bytes)
+            else KeystoreAes.open(alias, bytes, packetAad(id))
             try {
                 SiloCodec.decodePacket(plain.toString(Charsets.UTF_8))?.takeIf { it.id == id }
             } finally {
@@ -131,6 +146,7 @@ internal class HrvstStore(context: Context) {
 
     companion object {
         private val META_AAD = "THRONE][OS hrvst silo v1".encodeToByteArray()
+        private val MASTER_WRAP_AAD = "THRONE][OS inf512 master wrap v1".encodeToByteArray()
     }
 }
 
