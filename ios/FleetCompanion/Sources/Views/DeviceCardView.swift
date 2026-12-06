@@ -85,8 +85,8 @@ struct DeviceCardView: View {
                       symbol: "clock.arrow.circlepath")
             HStack(spacing: 8) {
                 StatusDot(isOnline: device.agentOnline)
-                MetricValueText(device.agentOnline ? "VPN \(device.vpnActive ? "Active" : "Off")"
-                                                  : "Agent Offline")
+                MetricValueText(value: device.agentOnline ? "VPN \(device.vpnActive ? "Active" : "Off")"
+                                                          : "Agent Offline")
                 Spacer()
             }
         }
@@ -180,7 +180,7 @@ private struct MetricRow: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Spacer(minLength: 8)
-            MetricValueText(detail)
+            MetricValueText(value: detail)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(caption): \(detail)")
