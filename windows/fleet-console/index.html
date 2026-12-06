@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THRONE][OS Fleet Console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+
+    <aside class="rail" aria-label="THRONE OS navigation">
+      <div class="mark">THRONE][OS&trade;</div>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-item active" href="#console" data-view="console" aria-current="page">Console</a>
+        <a class="nav-item" href="#chat" data-view="chat">CHAT</a>
+        <a class="nav-item" href="#terminal" data-view="terminal">TERMINAL</a>
+        <span class="nav-item disabled" aria-disabled="true">Devices</span>
+        <span class="nav-item disabled" aria-disabled="true">Vault</span>
+        <span class="nav-item disabled" aria-disabled="true">Settings</span>
+      </nav>
+      <div class="rail-foot">Build 2612 &middot; offline-first</div>
+    </aside>
+
+    <div class="content">
+
+      <section id="view-console" class="view" aria-label="Console view">
+        <header class="header">
+          <h1>Fleet Health Console&trade;</h1>
+          <p class="sub">Live agent telemetry, merged with stored acknowledgements.</p>
+        </header>
+
+        <div class="summary-strip" id="summary-strip" aria-label="Fleet summary"></div>
+
+        <main id="device-grid" class="grid" aria-label="Devices" aria-live="polite">
+          <p class="loading">Loading fleet state&hellip;</p>
+        </main>
+
+        <footer class="trust-line">AI-powered. Blockchain-governed&trade;.</footer>
+      </section>
+
+      <section id="view-chat" class="view" hidden aria-label="Chat view">
+        <header class="header">
+          <h1>Fleet Assistant</h1>
+          <p class="sub">Offline assistant answering from the local fleet snapshot.</p>
+        </header>
+
+        <div id="chat-thread" class="chat-thread" aria-live="polite" aria-label="Conversation"></div>
+
+        <form id="chat-form" class="composer" aria-label="Send a message">
+          <textarea id="chat-input" rows="1" placeholder="Ask about the fleet, type / for commands"
+                    aria-label="Message the assistant"></textarea>
+          <button id="chat-send" class="btn btn-pill" type="submit">SEND</button>
+        </form>
+
+        <footer class="trust-line">AI-powered. Blockchain-governed&trade;.</footer>
+      </section>
+
+      <section id="view-terminal" class="view" hidden aria-label="Terminal view">
+        <header class="header">
+          <h1>Terminal</h1>
+          <p class="sub">Local cmd.exe bridge with a session-scoped working directory.</p>
+        </header>
+
+        <div id="term-output" class="term-out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+
+        <form id="term-form" class="term-row" aria-label="Run a command">
+          <label class="term-cwd" id="term-prompt" for="term-input">CWD&gt;</label>
+          <input id="term-input" autocomplete="off" autocapitalize="off"
+                 spellcheck="false" aria-label="Terminal command">
+        </form>
+      </section>
+
+    </div>
+
+  </div>
+  <script src="fleet-core.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

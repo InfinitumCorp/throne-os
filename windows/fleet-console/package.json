@@ -1,0 +1,19 @@
+{
+  "name": "throne-fleet-console",
+  "productName": "THRONE Fleet Console",
+  "version": "1.1.0",
+  "description": "Fleet Health Console for THRONE][OS devices",
+  "author": "Infinitum Corporation",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "node smoke.js",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

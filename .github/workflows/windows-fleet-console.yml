@@ -1,0 +1,80 @@
+name: windows-fleet-console
+
+# THRONE][OS Fleet Console v1.1.0 - builds and smokes the Electron app on a real
+# Windows runner (GUI launch + IPC bridge + chat + terminal), then packages
+# NSIS + portable artifacts. The local VM cannot launch Chromium processes
+# (STATUS_BREAKPOINT, matches prior sessions' Figma desktop findings), so this
+# workflow is the executable proof for the Windows lane.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/inf512-v1
+      - main
+    paths:
+      - "windows/fleet-console/**"
+      - ".github/workflows/windows-fleet-console.yml"
+
+jobs:
+  smoke-and-pack:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows/fleet-console
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies (pnpm, with lifecycle scripts)
+        shell: pwsh
+        run: |
+          iwr https://get.pnpm.io/install.ps1 -useb | iex
+          pnpm install --frozen-lockfile=false --prefer-offline
+
+      - name: Syntax gate
+        shell: pwsh
+        run: |
+          node --check main.js
+          node --check preload.js
+          node --check renderer.js
+          node --check fleet-core.js
+          node --check fleet-assistant.js
+          node --check state.js
+          node --check smoke.js
+
+      - name: Headless logic suite
+        shell: pwsh
+        run: node ../../.github/scripts/fleet-headless.cjs
+
+      - name: Electron smoke (launches app, drives bridge/chat/terminal)
+        shell: pwsh
+        env:
+          SMOKE: "1"
+        run: |
+          pnpm exec electron .
+        # main.js writes smoke-result.json and exits 0 only when all probes pass.
+
+      - name: Assert smoke result artifact exists
+        shell: pwsh
+        run: |
+          $p = Join-Path $env:GITHUB_WORKSPACE 'windows/fleet-console/smoke-result.json'
+          if (-not (Test-Path $p)) { throw 'smoke-result.json missing' }
+          Get-Content $p
+
+      - name: Package (NSIS + portable)
+        shell: pwsh
+        run: pnpm exec electron-builder --win --publish never
+
+      - name: Upload packaged artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: throne-fleet-console-win-x64
+          path: |
+            windows/fleet-console/dist/*.exe
+            windows/fleet-console/smoke-result.json
+          if-no-files-found: warn

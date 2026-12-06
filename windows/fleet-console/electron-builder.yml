@@ -1,0 +1,19 @@
+appId: ai.infinitum.throne.fleet.console
+productName: THRONE Fleet Console
+directories:
+  output: dist
+files:
+  - main.js
+  - preload.js
+  - index.html
+  - styles.css
+  - renderer.js
+  - fleet-core.js
+  - fleet-assistant.js
+  - state.js
+  - data/**
+win:
+  target:
+    - target: nsis
+    - target: portable
+  icon: build/icon.png
