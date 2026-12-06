@@ -33,6 +33,10 @@
             android:name=".NetherActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".FleetConsoleActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <provider
             android:name="app.infinitum.nether.ui.VaultBlobProvider"
             android:authorities="com.infinitum.throne.suite.nether"

@@ -25,6 +25,7 @@ object ProductMarks {
         "eidetic" -> R.drawable.ic_mark_eidetic
         "conjure" -> R.drawable.ic_mark_conjure
         "nether" -> R.drawable.ic_mark_nether
+        "throne" -> R.drawable.ic_mark_throne
         "corporation", "defense", "academy", "aether" -> R.drawable.ic_mark_lattice
         // From each product's page on infinitumcorporation.ai, 12 Nov 2026.
         "flower" -> R.drawable.ic_mark_flower
