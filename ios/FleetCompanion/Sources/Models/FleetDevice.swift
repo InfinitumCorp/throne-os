@@ -120,10 +120,6 @@ struct FleetState: Codable, Equatable, Sendable {
         case schema
         case fleet
         case devices
-        /// Ignored intentionally: units descriptor block.
-        case units
-        /// Ignored intentionally: free-form notes field.
-        case notes
     }
 
     init(schema: String, fleet: String, devices: [FleetDevice]) {
@@ -131,15 +127,8 @@ struct FleetState: Codable, Equatable, Sendable {
         self.fleet = fleet
         self.devices = devices
     }
-
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        schema = try container.decode(String.self, forKey: .schema)
-        fleet = try container.decode(String.self, forKey: .fleet)
-        devices = try container.decode([FleetDevice].self, forKey: .devices)
-        // `units` ([String:String]) and `notes` (String) are deliberately not decoded;
-        // they exist only for cross-platform byte consistency of the wire format.
-    }
+    // Codable is fully synthesized: unknown wire fields ("units", "notes",
+    // any future addition) are ignored on decode because they have no case here.
 }
 
 /// Aggregated counters rendered by the SummaryStrip chips.
