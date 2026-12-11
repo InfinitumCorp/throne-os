@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="892" viewBox="0 0 412 892">
+  <!-- THRONE][OS(tm) Fleet Health Console(tm) - Android 412x892 - Infinitum Corporation(R) - AI-powered. Blockchain-governed(tm). -->
+  <defs>
+    <style>
+      .f{font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+      .ink{fill:#161616}.mut{fill:#52606B}.gry{fill:#5C5C5C}
+      .caps{letter-spacing:.08em;font-weight:500}
+      .tnum{font-feature-settings:'tnum' 1}
+    </style>
+  </defs>
+
+  <!-- field -->
+  <rect x="0" y="0" width="412" height="892" fill="#FFFFFF"/>
+
+  <!-- android status bar -->
+  <text class="f tnum" x="24" y="27" font-size="14" font-weight="500" fill="#161616">21:42</text>
+  <g stroke="#5C5C5C" stroke-width="1.6" fill="none">
+    <rect x="340" y="17" width="20" height="10" rx="2.5"/>
+    <rect x="342.5" y="19.5" width="12" height="5" rx="1" fill="#5C5C5C" stroke="none"/>
+    <path d="M368 27 v-5 M372.5 29 a7 7 0 0 0 -9 0 M375.5 31.5 a11 11 0 0 0 -15 0"/>
+  </g>
+
+  <!-- page title -->
+  <text class="f" x="16" y="66" font-size="24" font-weight="600" letter-spacing="-0.01em" fill="#161616">Fleet Health Console&#8482;</text>
+  <text class="f caps" x="16" y="86" font-size="9" fill="#52606B">#THRONE&#8482; &#183; FLEET OVERVIEW</text>
+
+  <!-- summary strip -->
+  <rect x="16" y="98" width="380" height="84" rx="20" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+  <line x1="111" y1="114" x2="111" y2="166" stroke="#D6DCE1" stroke-width="1"/>
+  <line x1="206" y1="114" x2="206" y2="166" stroke="#D6DCE1" stroke-width="1"/>
+  <line x1="301" y1="114" x2="301" y2="166" stroke="#D6DCE1" stroke-width="1"/>
+  <text class="f caps" x="23" y="122" font-size="8.5" fill="#52606B">DEVICES ONLINE</text>
+  <text class="f tnum" x="23" y="148" font-size="19" font-weight="600" fill="#161616">3 / 4</text>
+  <text class="f caps" x="118" y="122" font-size="8.5" fill="#52606B">ALERTS</text>
+  <text class="f tnum" x="118" y="148" font-size="19" font-weight="600" fill="#161616">1</text>
+  <text class="f caps" x="213" y="122" font-size="8.5" fill="#52606B">AGENT LINK</text>
+  <circle cx="305" cy="119" r="3" fill="#2454DD"/>
+  <text class="f tnum" x="213" y="148" font-size="19" font-weight="600" fill="#161616">75%</text>
+  <text class="f caps" x="308" y="122" font-size="8.5" fill="#52606B">SYNC TIME</text>
+  <text class="f tnum" x="308" y="148" font-size="19" font-weight="600" fill="#161616">21:42</text>
+
+  <!-- CARD 1 : THRONE PHONE(tm) KM4 -->
+  <g>
+    <rect x="16" y="194" width="380" height="118" rx="20" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+    <rect x="32" y="210" width="40" height="40" rx="12" fill="#F7F9FA"/>
+    <g stroke="#161616" stroke-width="2" fill="none">
+      <rect x="46" y="218" width="12" height="22" rx="3"/>
+      <line x1="50" y1="222" x2="54" y2="222"/>
+    </g>
+    <text class="f" x="84" y="228" font-size="17" font-weight="500" fill="#161616">THRONE PHONE&#8482;</text>
+    <text class="f" x="84" y="248" font-size="11" fill="#52606B">KM4 &#183; phone &#183; android</text>
+    <rect x="292" y="214" width="88" height="26" rx="13" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+    <circle cx="306" cy="227" r="4" fill="#0F8A6A"/>
+    <text class="f caps" x="316" y="230.5" font-size="9.5" fill="#161616">CLEAR</text>
+    <rect x="84" y="262" width="80" height="6" rx="3" fill="#E8ECF0"/>
+    <rect x="84" y="262" width="67" height="6" rx="3" fill="#161616"/>
+    <text class="f tnum" x="172" y="270" font-size="12" fill="#161616">84%</text>
+    <text class="f tnum" x="214" y="270" font-size="12" fill="#52606B">96 GB free of 256 GB</text>
+    <text class="f tnum" x="284" y="296" font-size="11" fill="#5C5C5C">uptime 52 h</text>
+    <circle cx="89" cy="292.5" r="4" fill="#0F8A6A"/>
+    <text class="f" x="99" y="296" font-size="11" font-weight="500" fill="#161616">VPN ON</text>
+  </g>
+
+  <!-- CARD 2 : #THRONE Book -->
+  <g>
+    <rect x="16" y="324" width="380" height="118" rx="20" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+    <rect x="32" y="340" width="40" height="40" rx="12" fill="#F7F9FA"/>
+    <g stroke="#161616" stroke-width="2" fill="none">
+      <path d="M43 353 h18 l-2 12 h-14 z"/>
+      <line x1="38" y1="365" x2="66" y2="365"/>
+      <line x1="49" y1="358.5" x2="55" y2="358.5"/>
+    </g>
+    <text class="f" x="84" y="358" font-size="17" font-weight="500" fill="#161616">#THRONE Book&#8482;</text>
+    <text class="f" x="84" y="378" font-size="11" fill="#52606B">BK2 &#183; book &#183; ios</text>
+    <rect x="292" y="344" width="88" height="26" rx="13" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+    <circle cx="306" cy="357" r="4" fill="#0F8A6A"/>
+    <text class="f caps" x="316" y="360.5" font-size="9.5" fill="#161616">CLEAR</text>
+    <rect x="84" y="392" width="80" height="6" rx="3" fill="#E8ECF0"/>
+    <rect x="84" y="392" width="49" height="6" rx="3" fill="#161616"/>
+    <text class="f tnum" x="172" y="400" font-size="12" fill="#161616">61%</text>
+    <text class="f tnum" x="214" y="400" font-size="12" fill="#52606B">512 GB free of 1024 GB</text>
+    <text class="f tnum" x="300" y="426" font-size="11" fill="#5C5C5C">uptime 121 h</text>
+    <circle cx="93" cy="422.5" r="4" fill="#0F8A6A"/>
+    <text class="f" x="103" y="426" font-size="11" font-weight="500" fill="#161616">VPN ON</text>
+  </g>
+
+  <!-- CARD 3 : #THRONE Tower - WATCH (offline since 19:58) -->
+  <g>
+    <rect x="16" y="454" width="380" height="118" rx="20" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+    <rect x="32" y="470" width="40" height="40" rx="12" fill="#F7F9FA"/>
+    <g stroke="#161616" stroke-width="2" fill="none">
+      <rect x="45" y="472" width="14" height="30" rx="2"/>
+      <line x1="49" y1="480" x2="55" y2="480"/>
+      <line x1="49" y1="487" x2="55" y2="487"/>
+      <circle cx="52" cy="496" r="1.5"/>
+    </g>
+    <text class="f" x="84" y="488" font-size="17" font-weight="500" fill="#161616">#THRONE Tower&#8482;</text>
+    <text class="f" x="84" y="508" font-size="11" fill="#52606B">TW7 &#183; tower &#183; windows</text>
+    <rect x="292" y="474" width="88" height="26" rx="13" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+    <path d="M310 477.5 a4.5 4.5 0 1 0 0.001 9 z" fill="#E0A83A"/>
+    <circle cx="310" cy="482" r="4.5" fill="none" stroke="#161616" stroke-width="1.4"/>
+    <text class="f caps" x="320" y="485.5" font-size="9.5" fill="#161616">WATCH</text>
+    <text class="f tnum" x="84" y="530" font-size="12" font-weight="500" fill="#161616">Offline since 19:58</text>
+    <text class="f tnum" x="205" y="530" font-size="12" fill="#52606B">1800 GB free of 4000 GB</text>
+    <circle cx="89" cy="556.5" r="4" fill="#FFFFFF" stroke="#5C5C5C" stroke-width="2"/>
+    <text class="f" x="99" y="560" font-size="11" font-weight="500" fill="#52606B">VPN OFF</text>
+    <text class="f" x="160" y="560" font-size="11" fill="#5C5C5C">&#183; agent heartbeat lost</text>
+  </g>
+
+  <!-- CARD 4 : #THRONE Rack - ALERT -->
+  <g>
+    <rect x="16" y="584" width="380" height="118" rx="20" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+    <rect x="32" y="600" width="40" height="40" rx="12" fill="#F7F9FA"/>
+    <g stroke="#161616" stroke-width="2" fill="none">
+      <rect x="42" y="602" width="20" height="34" rx="2"/>
+      <line x1="42" y1="613" x2="62" y2="613"/>
+      <line x1="42" y1="624" x2="62" y2="624"/>
+      <circle cx="46.5" cy="607.5" r="1.3"/><circle cx="46.5" cy="618.5" r="1.3"/><circle cx="46.5" cy="629.5" r="1.3"/>
+    </g>
+    <text class="f" x="84" y="618" font-size="17" font-weight="500" fill="#161616">#THRONE Rack&#8482;</text>
+    <text class="f" x="84" y="638" font-size="11" fill="#52606B">RK1 &#183; rack &#183; linux</text>
+    <rect x="296" y="604" width="84" height="26" rx="13" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+    <circle cx="309" cy="617" r="4" fill="none" stroke="#B3261E" stroke-width="2"/>
+    <text class="f caps" x="318" y="620.5" font-size="9.5" fill="#B3261E">ALERT</text>
+    <text class="f tnum" x="84" y="660" font-size="12" font-weight="500" fill="#161616">Signature quarantined</text>
+    <text class="f tnum" x="224" y="660" font-size="12" fill="#52606B">72000/96000 GB free</text>
+    <circle cx="89" cy="686.5" r="4" fill="#0F8A6A"/>
+    <text class="f" x="99" y="690" font-size="11" font-weight="500" fill="#161616">VPN ON</text>
+    <text class="f tnum" x="160" y="690" font-size="11" fill="#5C5C5C">&#183; uptime 1440 h</text>
+  </g>
+
+  <!-- detail drawer peek (bottom sheet) -->
+  <rect x="188" y="722" width="36" height="4" rx="2" fill="#161616" opacity="0.2"/>
+  <path d="M0 734 h412 a0 0 0 0 1 0 0 V892 H0 Z" fill="#FFFFFF"/>
+  <rect x="1" y="735" width="410" height="155" rx="24" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1"/>
+  <text class="f" x="24" y="780" font-size="16" font-weight="500" fill="#161616">#THRONE Rack&#8482; &#8212; Alert detail</text>
+  <circle cx="252" cy="795" r="4" fill="none" stroke="#B3261E" stroke-width="2"/>
+  <text class="f caps" x="261" y="798.5" font-size="9.5" fill="#B3261E">ALERT</text>
+  <text class="f tnum" x="24" y="808" font-size="12" fill="#52606B">Recognized 19:58 &#183; VPN tunnel held</text>
+  <rect x="24" y="826" width="118" height="44" rx="12" fill="#161616"/>
+  <text class="f caps" x="46" y="852" font-size="11" font-weight="500" fill="#FFFFFF">ACK ALERT</text>
+  <text class="f" x="170" y="852" font-size="11" fill="#5C5C5C">AI-powered. Blockchain-governed&#8482;.</text>
+  <rect x="146" y="878" width="120" height="5" rx="2.5" fill="#161616" opacity="0.25"/>
+</svg>

@@ -1,0 +1,32 @@
+appId: ai.infinitum.throne.fleet.console
+productName: THRONE Fleet Console
+directories:
+  output: dist
+files:
+  - main.js
+  - preload.js
+  - index.html
+  - styles.css
+  - renderer.js
+  - fleet-core.js
+  - fleet-assistant.js
+  - state.js
+  - data/**
+win:
+  target:
+    - target: nsis
+    - target: portable
+  icon: build/icon.png
+linux:
+  category: Utility
+  maintainer: Infinitum Corporation <build@infinitumcorporation.ai>
+  vendor: Infinitum Corporation
+  executableName: throne-fleet-console
+  synopsis: Fleet Health Console for THRONE][OS devices
+  description: Shows the state of every THRONE device - agent connection, storage, uptime, VPN posture and threat level - straight from the fleet-health.v1 document. Nothing leaves your machine.
+  desktop:
+    StartupWMClass: THRONE Fleet Console
+  icon: build/icon.png
+  target:
+    - deb
+    - AppImage

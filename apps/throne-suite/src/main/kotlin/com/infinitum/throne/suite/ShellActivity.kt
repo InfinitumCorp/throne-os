@@ -188,6 +188,18 @@ private fun Directory(edition: String, products: List<Product>, onOpen: (Product
             IosSearchField(value = query, onValueChange = { query = it }, modifier = Modifier.padding(bottom = 6.dp))
         }
         if (query.isBlank()) {
+            item(key = "fleet") {
+                IosSectionHeader("Fleet")
+                IosGroup {
+                    IosRow(
+                        title = "Fleet Health Console™",
+                        subtitle = "Live status of every THRONE device in the fleet.",
+                        leading = { HydratedTile(productId = "throne", contentDescription = "THRONE][OS", flat = true, modifier = Modifier.size(44.dp)) },
+                        trailing = { IosPillButton("OPEN", onClick = { context.startActivity(Intent(context, FleetConsoleActivity::class.java)) }) },
+                        onClick = { context.startActivity(Intent(context, FleetConsoleActivity::class.java)) },
+                    )
+                }
+            }
             item(key = "nether") {
                 IosSectionHeader("Vault")
                 IosGroup {

@@ -1,0 +1,64 @@
+# XcodeGen manifest — THRONE][OS™ Fleet Health Console™ iOS companion.
+# Generates FleetCompanion.xcodeproj: `xcodegen generate` (run from ios/).
+# Only manual workflow_dispatch; see .github/workflows/ios-build.yml for CI.
+
+name: FleetCompanion
+
+options:
+  bundleIdPrefix: ai.infinitum.throne
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    INFOPLIST_KEY_CFBundleDisplayName: THRONE Fleet
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  FleetCompanion:
+    type: application
+    platform: iOS
+    sources:
+      - path: FleetCompanion/Sources
+      - path: FleetCompanion/Resources
+        # .xcassets compile as asset catalogs; FleetSeed.json lands in
+        # Copy Bundle Resources by extension rules.
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.infinitum.throne.fleetcompanion
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        SUPPORTS_MACCATALYST: NO
+
+  FleetCompanionTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: FleetCompanion/Tests
+    dependencies:
+      - target: FleetCompanion
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  FleetCompanion:
+    build:
+      targets:
+        FleetCompanion: all
+        FleetCompanionTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - FleetCompanionTests

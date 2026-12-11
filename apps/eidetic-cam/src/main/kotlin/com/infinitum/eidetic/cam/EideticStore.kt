@@ -1,6 +1,8 @@
 package com.infinitum.eidetic.cam
 
 import android.content.Context
+import com.infinitum.throne.core.crypto.Inf512RecordStore
+import com.infinitum.throne.core.crypto.SecretKeyWrap
 import com.infinitum.throne.core.eidetic.EideticLimits
 import com.infinitum.throne.core.eidetic.EnrollmentBook
 import com.infinitum.throne.core.eidetic.EnrolledSubject
@@ -13,6 +15,13 @@ internal class EideticStore(context: Context) {
     private val root = File(context.noBackupFilesDir, "eidetic")
     private val prefs = context.getSharedPreferences("eidetic-desk", Context.MODE_PRIVATE)
     private val alias = "eidetic_cam_aes"
+    private val inf512 = Inf512RecordStore(
+        SecretKeyWrap(KeystoreAes.key(alias), MASTER_WRAP_AAD),
+        File(root, "inf512"),
+        productName = "throne-os",
+        purpose = "eidetic",
+        recordId = "store",
+    )
 
     init {
         KeystoreAes.key(alias)
@@ -45,7 +54,7 @@ internal class EideticStore(context: Context) {
             keep += subject.id
             val plain = SubjectCodec.encode(subject).encodeToByteArray()
             try {
-                writeAtomic(File(dir, "${subject.id}.bin"), KeystoreAes.seal(alias, plain, subjectAad(subject.id)))
+                writeAtomic(File(dir, "${subject.id}.bin"), inf512.forRecord(subject.id).seal(plain))
             } finally {
                 plain.fill(0)
             }
@@ -74,7 +83,7 @@ internal class EideticStore(context: Context) {
             keep += receipt.queueId
             val plain = ReceiptCodec.encode(receipt).encodeToByteArray()
             try {
-                writeAtomic(File(dir, "${receipt.queueId}.bin"), KeystoreAes.seal(alias, plain, receiptAad(receipt.queueId)))
+                writeAtomic(File(dir, "${receipt.queueId}.bin"), inf512.forRecord(receipt.queueId).seal(plain))
             } finally {
                 plain.fill(0)
             }
@@ -92,7 +101,13 @@ internal class EideticStore(context: Context) {
     private fun readSubject(file: File, id: String): EnrolledSubject? {
         if (!id.matches(EideticLimits.ID)) return null
         return try {
-            val plain = KeystoreAes.open(alias, file.readBytes(), subjectAad(id))
+            val bytes = file.readBytes()
+            // inf512-v1 envelope when migrated; legacy keystore-GCM otherwise (migrated on next save).
+            val plain = if (inf512.isMigrated(bytes)) {
+                inf512.forRecord(id).open(bytes)
+            } else {
+                KeystoreAes.open(alias, bytes, subjectAad(id))
+            }
             try {
                 SubjectCodec.decode(plain.toString(Charsets.UTF_8))?.takeIf { it.id == id }
             } finally {
@@ -106,7 +121,12 @@ internal class EideticStore(context: Context) {
     private fun readReceipt(file: File, id: String): LocalReceipt? {
         if (!id.matches(TOKEN)) return null
         return try {
-            val plain = KeystoreAes.open(alias, file.readBytes(), receiptAad(id))
+            val bytes = file.readBytes()
+            val plain = if (inf512.isMigrated(bytes)) {
+                inf512.forRecord(id).open(bytes)
+            } else {
+                KeystoreAes.open(alias, bytes, receiptAad(id))
+            }
             try {
                 ReceiptCodec.decode(plain.toString(Charsets.UTF_8))?.takeIf { it.queueId == id }
             } finally {
@@ -124,6 +144,7 @@ internal class EideticStore(context: Context) {
     companion object {
         const val DEFAULT_DESK = "http://127.0.0.1:3000"
         private val TOKEN = Regex("^[A-Za-z0-9_-]{1,80}$")
+        private val MASTER_WRAP_AAD = "THRONE][OS inf512 master wrap v1".encodeToByteArray()
     }
 }
 
